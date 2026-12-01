@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: joellin <joellin@student.42.fr>            +#+  +:+       +#+         #
+#    By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 10:54:37 by joellin           #+#    #+#              #
-#    Updated: 2026/11/24 21:35:05 by joellin          ###   ########.fr        #
+#    Updated: 2026/12/01 18:18:02 by clstorre         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,6 +20,10 @@ SRCS = main.c \
 	utils/sort_algo.c \
 	utils/parsing.c \
 	algo/simple.c \
+	algo/medium.c \
+	algo/complex.c \
+	algo/rank.c \
+	algo/sort_tab.c \
 
 LIBFT = src/libft/libft.a
 

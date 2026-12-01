@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:51:19 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/25 09:12:05 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/01 18:14:39 by clstorre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,10 @@ void	rotate_ab(t_list **pile_a, t_list **pile_b, int isshow);
 void	reverse_rotate_a(t_list **pile_a, int isshow);
 void	reverse_rotate_b(t_list **pile_b, int isshow);
 void	reverse_rotate_ab(t_list **pile_a, t_list **pile_b, int isshow);
+
+void	medium(t_list **pile_a, t_list **pile_b, int isshow);
+void	complex(t_list **pile_a, t_list **pile_b, int isshow);
+int		ft_rank_stack(t_list *pile);
+void	ft_sort_tab(int *tab, int size);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_algo.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 20:30:02 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/25 09:11:49 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/01 18:18:13 by clstorre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,9 @@ static void	adaptive(t_list **pil_a, t_list **pil_b, int isshow)
 	if (avg_miss < 0.2)
 		simple(pil_a, pil_b, isshow);
 	else if (avg_miss < 0.5)
-		simple(pil_a, pil_b, isshow);
+		medium(pil_a, pil_b, isshow);
 	else
-		simple(pil_a, pil_b, isshow);
+		complex(pil_a, pil_b, isshow);
 }
 
 void	sort_algo(t_list **pile_a, t_list **pile_b, t_opts *opts)
@@ -57,9 +57,9 @@ void	sort_algo(t_list **pile_a, t_list **pile_b, t_opts *opts)
 	if (opts->strat == STRAT_SIMPLE)
 		simple(pile_a, pile_b, 1);
 	else if (opts->strat == STRAT_MEDIUM)
-		simple(pile_a, pile_b, 1);
+		medium(pile_a, pile_b, 1);
 	else if (opts->strat == STRAT_COMPLEX)
-		simple(pile_a, pile_b, 1);
+		complex(pile_a, pile_b, 1);
 	else
 		adaptive(pile_a, pile_b, 1);
 }
