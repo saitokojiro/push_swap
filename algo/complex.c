@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 
 static int	max_bits(int n)
@@ -23,7 +22,8 @@ static int	max_bits(int n)
 	return (bits);
 }
 
-static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, int isshow)
+static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, int isshow,
+	t_opts *opts)
 {
 	int	size;
 
@@ -31,15 +31,15 @@ static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, int isshow)
 	while (size--)
 	{
 		if ((*(int *)(*pile_a)->content >> bit) & 1)
-			rotate_a(pile_a, isshow);
+			rotate_a(pile_a, isshow, opts);
 		else
-			push_b(pile_a, pile_b, isshow);
+			push_b(pile_a, pile_b, isshow, opts);
 	}
 	while (*pile_b)
-		push_a(pile_a, pile_b, isshow);
+		push_a(pile_a, pile_b, isshow, opts);
 }
 
-void	complex(t_list **pile_a, t_list **pile_b, int isshow)
+void	complex(t_list **pile_a, t_list **pile_b, int isshow, t_opts *opts)
 {
 	int	bits;
 	int	bit;
@@ -50,7 +50,7 @@ void	complex(t_list **pile_a, t_list **pile_b, int isshow)
 	bit = 0;
 	while (bit < bits && !is_sort(*pile_a))
 	{
-		radix_pass(pile_a, pile_b, bit, isshow);
+		radix_pass(pile_a, pile_b, bit, isshow, opts);
 		bit++;
 	}
 }

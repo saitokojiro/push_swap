@@ -11,12 +11,12 @@
 # **************************************************************************** #
 
 
-SRCS = src/ft_putchar_fd.c \
-	src/ft_puthex_fd.c \
-	src/ft_putnbr_fd.c \
-	src/ft_putunsigned_fd.c \
-	src/ft_putstr_fd.c \
-	src/ft_putptr_fd.c \
+SRCS = src/ft_pputchar_fd.c \
+	src/ft_pputhex_fd.c \
+	src/ft_pputnbr_fd.c \
+	src/ft_pputunsigned_fd.c \
+	src/ft_pputstr_fd.c \
+	src/ft_pputptr_fd.c \
 	ft_printf.c
 
 

@@ -18,19 +18,19 @@ int	ft_format(t_tab *tab, const char *str, int fd)
 
 	count = 0;
 	if (str[tab->i] == 'c')
-		count = ft_putchar_fd(va_arg(tab->ag, int), fd);
+		count = ft_pputchar_fd(va_arg(tab->ag, int), fd);
 	else if (str[tab->i] == 's')
-		count = ft_putstr_fd(va_arg(tab->ag, char *), fd);
+		count = ft_pputstr_fd(va_arg(tab->ag, char *), fd);
 	else if (str[tab->i] == 'p')
-		count = ft_putptr_fd(va_arg(tab->ag, unsigned long long), fd);
+		count = ft_pputptr_fd(va_arg(tab->ag, unsigned long long), fd);
 	else if (str[tab->i] == 'd' || str[tab->i] == 'i')
-		count = ft_putnbr_fd(va_arg(tab->ag, int), fd);
+		count = ft_pputnbr_fd(va_arg(tab->ag, int), fd);
 	else if (str[tab->i] == 'u')
-		count = ft_putunsigned_fd(va_arg(tab->ag, unsigned int), fd);
+		count = ft_pputunsigned_fd(va_arg(tab->ag, unsigned int), fd);
 	else if (str[tab->i] == 'x' || str[tab->i] == 'X')
-		count = ft_puthex_fd(va_arg(tab->ag, unsigned int), str[tab->i], fd);
+		count = ft_pputhex_fd(va_arg(tab->ag, unsigned int), str[tab->i], fd);
 	else if (str[tab->i] == '%')
-		count = ft_putchar_fd('%', fd);
+		count = ft_pputchar_fd('%', fd);
 	if (count <= -1)
 		return (-1);
 	return (count);
@@ -49,12 +49,12 @@ static int	ft_loop(t_tab *tab, const char *agstr)
 		{
 			tab->i++;
 			if (agstr[tab->i] == '%')
-				ret = ft_putchar_fd(agstr[tab->i], 1);
+				ret = ft_pputchar_fd(agstr[tab->i], 1);
 			else
 				ret = ft_format(tab, agstr, 1);
 		}
 		else
-			ret = ft_putchar_fd(agstr[tab->i], 1);
+			ret = ft_pputchar_fd(agstr[tab->i], 1);
 		if (ret == -1)
 			return (-1);
 		count += ret;

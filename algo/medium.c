@@ -20,7 +20,6 @@ static int	ft_isqrt(int n)
 	while (i <= n / i)
 		i++;
 	return (i - 1);
-
 	i = 1;
 	while (i <= n / i)
 		i++;
@@ -42,7 +41,8 @@ static int	pos_of(t_list *pile, int value)
 	return (-1);
 }
 
-static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk, int sh)
+static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk, int sh,
+	t_opts *opts)
 {
 	int	pushed;
 	int	val;
@@ -53,17 +53,18 @@ static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk, int sh)
 		val = *(int *)(*pile_a)->content;
 		if (val <= pushed + chunk)
 		{
-			push_b(pile_a, pile_b, sh);
+			push_b(pile_a, pile_b, sh, opts);
 			if (val <= pushed)
-				rotate_b(pile_b, sh);
+				rotate_b(pile_b, sh, opts);
 			pushed++;
 		}
 		else
-			rotate_a(pile_a, sh);
+			rotate_a(pile_a, sh, opts);
 	}
 }
 
-static void	pull_back(t_list **pile_a, t_list **pile_b, int n, int show)
+static void	pull_back(t_list **pile_a, t_list **pile_b, int n, int show,
+	t_opts *opts)
 {
 	int	size;
 	int	pos;
@@ -75,21 +76,21 @@ static void	pull_back(t_list **pile_a, t_list **pile_b, int n, int show)
 		pos = pos_of(*pile_b, n);
 		if (pos <= size / 2)
 			while (pos--)
-				rotate_b(pile_b, show);
+				rotate_b(pile_b, show, opts);
 		else
 			while (pos++ < size)
-				reverse_rotate_b(pile_b, show);
-		push_a(pile_a, pile_b, show);
+				reverse_rotate_b(pile_b, show, opts);
+		push_a(pile_a, pile_b, show, opts);
 	}
 }
 
-void	medium(t_list **pile_a, t_list **pile_b, int isshow)
+void	medium(t_list **pile_a, t_list **pile_b, int isshow, t_opts *opts)
 {
 	int	n;
 
 	n = ft_lstsize(*pile_a);
 	if (!ft_rank_stack(*pile_a))
 		ft_error(pile_a, pile_b);
-	push_chunks(pile_a, pile_b, ft_isqrt(n), isshow);
-	pull_back(pile_a, pile_b, n, isshow);
+	push_chunks(pile_a, pile_b, ft_isqrt(n), isshow, opts);
+	pull_back(pile_a, pile_b, n, isshow, opts);
 }

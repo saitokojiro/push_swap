@@ -19,15 +19,16 @@ SRCS = main.c \
 	utils/stack.c \
 	utils/sort_algo.c \
 	utils/parsing.c \
+	utils/rank.c \
+	utils/sort_tab.c \
+	utils/bench.c \
 	algo/simple.c \
 	algo/medium.c \
 	algo/complex.c \
-	algo/rank.c \
-	algo/sort_tab.c \
 
 LIBFT = src/libft/libft.a
 
-#PRINTF = src/ft_printf/libftprintf.a
+PRINTF = src/ft_printf/libftprintf.a
 
 OBJS = $(SRCS:.c=.o)
 
@@ -44,16 +45,16 @@ all: $(NAME)
 $(LIBFT):
 		$(MAKE) -C src/libft
 
-#$(PRINTF):
-#		$(MAKE) -C libftprintf
+$(PRINTF):
+		$(MAKE) -C src/ft_printf
 
 
 
 # $(NAME): $(OBJS) $(LIBFT)
 # 		ar rcs $(NAME) $(OBJS)
 
-$(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT)  -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT) $(PRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF)  -o $(NAME)
 
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -61,12 +62,12 @@ $(NAME): $(OBJS) $(LIBFT)
 clean : 
 		$(RM) $(OBJS)
 		$(MAKE) -C src/libft clean
-#$(MAKE) -C src/ft_printf clean
+		$(MAKE) -C src/ft_printf clean
 
 fclean: clean
 		$(RM) $(NAME)
 		$(MAKE) -C src/libft fclean
-#		$(MAKE) -C src/ft_printf fclean
+		$(MAKE) -C src/ft_printf fclean
 
 re: fclean all
 

@@ -24,12 +24,12 @@ typedef struct tab
 }	t_tab;
 
 int	ft_printf(const char *agstr, ...);
-int	ft_putchar_fd(char c, int fd);
-int	ft_putnbr_fd(int nb, int fd);
-int	ft_putstr_fd(char *str, int fd);
-int	ft_putunsigned_fd(unsigned int n, int fd);
-int	ft_puthex_fd(unsigned long long n, char c, int fd);
-int	ft_putptr_fd(unsigned long long ptr, int fd);
+int	ft_pputchar_fd(char c, int fd);
+int	ft_pputnbr_fd(int nb, int fd);
+int	ft_pputstr_fd(char *str, int fd);
+int	ft_pputunsigned_fd(unsigned int n, int fd);
+int	ft_pputhex_fd(unsigned long long n, char c, int fd);
+int	ft_pputptr_fd(unsigned long long ptr, int fd);
 int	ft_format(t_tab *tab, const char *str, int fd);
 
 #endif
