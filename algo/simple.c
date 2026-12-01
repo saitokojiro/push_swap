@@ -6,11 +6,11 @@
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:09:31 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/24 21:49:47 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/01 21:07:13 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./../push_swap.h"
+#include "push_swap.h"
 #include <stdio.h>
 
 void	simple(t_list **pile_a, t_list **pile_b, int isshow)
@@ -46,34 +46,3 @@ void	print_stack(char *name, t_list *stack)
 	}
 	printf("\n");
 }
-
-// int	main(void)
-// {
-// 	t_list	*pile_a;
-// 	t_list	*pile_b;
-// 	int		numbers[] = {5, 2, 8, 1, 9, 3, 7, 4, 6};
-// 	int		i;
-
-// 	pile_a = NULL;
-// 	pile_b = NULL;
-// 	i = 0;
-
-// 	while (i < 9)
-// 	{
-// 		ft_lstadd_back(&pile_a, ft_lstnew(&numbers[i]));
-// 		i++;
-// 	}
-
-// 	printf("Avant le tri :\n");
-// 	print_stack("Pile A", pile_a);
-// 	print_stack("Pile B", pile_b);
-
-// 	printf("\nExecution de simple()...\n\n");
-// 	simple(&pile_a, &pile_b, 1);
-
-// 	printf("\nApres le tri :\n");
-// 	print_stack("Pile A", pile_a);
-// 	print_stack("Pile B", pile_b);
-
-// 	return (0);
-// }

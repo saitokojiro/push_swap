@@ -10,13 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include "push_swap.h"
-
-static int	ft_isqrt(int n)
-{
-	int	i;
-
 #include "push_swap.h"
 
 static int	ft_isqrt(int n)
