@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:10:02 by clstorre          #+#    #+#             */
-/*   Updated: 2026/12/02 14:22:57 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:46:10 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@ static int	ft_isqrt(int n)
 		i++;
 	return (i - 1);
 }
- 
+
 static int	pos_of(t_list *pile, int value)
 {
 	int	i;
- 
+
 	i = 0;
 	while (pile)
 	{
@@ -36,52 +36,52 @@ static int	pos_of(t_list *pile, int value)
 	}
 	return (-1);
 }
- 
-static void	send_to_b(t_list **pile_a, t_list **pile_b, int chunk, int show)
+
+static void	send_to_b(t_list **pile_a, t_list **pile_b, int chunk,
+	t_opts *opts)
 {
 	int	sent;
 	int	rank;
- 
+
 	sent = 0;
 	while (*pile_a)
 	{
 		rank = *(int *)(*pile_a)->content;
 		if (rank <= sent + chunk)
 		{
-			push_b(pile_a, pile_b, show);
+			push_b(pile_a, pile_b, opts->isshow, opts);
 			if (rank <= sent)
-				rotate_b(pile_b, show);
+				rotate_b(pile_b, opts->isshow, opts);
 			sent++;
 		}
 		else
-			rotate_a(pile_a, show);
+			rotate_a(pile_a, opts->isshow, opts);
 	}
 }
- 
-static void	bring_back(t_list **pile_a, t_list **pile_b, int show)
+
+static void	bring_back(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	int	size;
 	int	pos;
- 
+
 	while (*pile_b)
 	{
 		size = ft_lstsize(*pile_b);
 		pos = pos_of(*pile_b, size - 1);
 		if (pos <= size / 2)
 			while (pos--)
-				rotate_b(pile_b, show);
+				rotate_b(pile_b, opts->isshow, opts);
 		else
 			while (pos++ < size)
-				reverse_rotate_b(pile_b, show);
-		push_a(pile_a, pile_b, show);
+				reverse_rotate_b(pile_b, opts->isshow, opts);
+		push_a(pile_a, pile_b, opts->isshow, opts);
 	}
 }
- 
-void	medium(t_list **pile_a, t_list **pile_b, int isshow)
+
+void	medium(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	if (!ft_rank_stack(*pile_a))
 		ft_error(pile_a, pile_b);
-	send_to_b(pile_a, pile_b, ft_isqrt(ft_lstsize(*pile_a)), isshow);
-	bring_back(pile_a, pile_b, isshow);
+	send_to_b(pile_a, pile_b, ft_isqrt(ft_lstsize(*pile_a)), opts);
+	bring_back(pile_a, pile_b, opts);
 }
-

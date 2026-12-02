@@ -1,28 +1,28 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    makefile                                           :+:      :+:    :+:    #
+#    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
 #    By: joellin <joellin@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 21:03:24 by joellin           #+#    #+#              #
-#    Updated: 2026/10/29 21:03:24 by joellin          ###   ########.fr        #
+#    Updated: 2026/12/02 11:18:00 by joellin          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 
-SRCS = src/ft_putchar_fd.c \
-	src/ft_puthex_fd.c \
-	src/ft_putnbr_fd.c \
-	src/ft_putunsigned_fd.c \
-	src/ft_putstr_fd.c \
-	src/ft_putptr_fd.c \
+SRCS = src/ft_pputchar_fd.c \
+	src/ft_pputhex_fd.c \
+	src/ft_pputnbr_fd.c \
+	src/ft_pputunsigned_fd.c \
+	src/ft_pputstr_fd.c \
+	src/ft_pputptr_fd.c \
 	ft_printf.c
 
 
 OBJS = $(SRCS:.c=.o)
 
-CC = gcc
+CC = cc
 
 RM = rm -f
 

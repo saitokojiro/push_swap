@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+         #
+#    By: joellin <joellin@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 10:54:37 by joellin           #+#    #+#              #
-#    Updated: 2026/12/01 18:18:02 by clstorre         ###   ########.fr        #
+#    Updated: 2026/12/02 11:20:19 by joellin          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,19 +19,20 @@ SRCS = main.c \
 	utils/stack.c \
 	utils/sort_algo.c \
 	utils/parsing.c \
+	utils/rank.c \
+	utils/sort_tab.c \
+	utils/bench.c \
 	algo/simple.c \
 	algo/medium.c \
 	algo/complex.c \
-	algo/rank.c \
-	algo/sort_tab.c \
 
 LIBFT = src/libft/libft.a
 
-#PRINTF = src/ft_printf/libftprintf.a
+PRINTF = src/ft_printf/libftprintf.a
 
 OBJS = $(SRCS:.c=.o)
 
-CC = gcc
+CC = cc
 
 RM = rm -f
 
@@ -44,16 +45,16 @@ all: $(NAME)
 $(LIBFT):
 		$(MAKE) -C src/libft
 
-#$(PRINTF):
-#		$(MAKE) -C libftprintf
+$(PRINTF):
+		$(MAKE) -C src/ft_printf
 
 
 
 # $(NAME): $(OBJS) $(LIBFT)
 # 		ar rcs $(NAME) $(OBJS)
 
-$(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT)  -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT) $(PRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF)  -o $(NAME)
 
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -61,12 +62,12 @@ $(NAME): $(OBJS) $(LIBFT)
 clean : 
 		$(RM) $(OBJS)
 		$(MAKE) -C src/libft clean
-#$(MAKE) -C src/ft_printf clean
+		$(MAKE) -C src/ft_printf clean
 
 fclean: clean
 		$(RM) $(NAME)
 		$(MAKE) -C src/libft fclean
-#		$(MAKE) -C src/ft_printf fclean
+		$(MAKE) -C src/ft_printf fclean
 
 re: fclean all
 

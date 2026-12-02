@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_algo.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 20:30:02 by joellin           #+#    #+#             */
-/*   Updated: 2026/12/01 18:18:13 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:36:15 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,27 +39,37 @@ double	avg_unsort(t_list *pil_a)
 	return ((double) miss / pair);
 }
 
-static void	adaptive(t_list **pil_a, t_list **pil_b, int isshow)
+static void	adaptive(t_list **pil_a, t_list **pil_b, int isshow, t_opts *opts)
 {
 	double	avg_miss;
 
 	avg_miss = avg_unsort(*pil_a);
+	opts->disorder = avg_miss;
 	if (avg_miss < 0.2)
-		simple(pil_a, pil_b, isshow);
+	{
+		opts->type_alo = "Adaptive / O(n2)";
+		simple(pil_a, pil_b, isshow, opts);
+	}
 	else if (avg_miss < 0.5)
-		medium(pil_a, pil_b, isshow);
+	{
+		opts->type_alo = "Adaptive / O(n√n)";
+		medium(pil_a, pil_b, opts);
+	}
 	else
-		complex(pil_a, pil_b, isshow);
+	{
+		opts->type_alo = "Adaptive / (O(n log n))";
+		complex(pil_a, pil_b, opts);
+	}
 }
 
 void	sort_algo(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	if (opts->strat == STRAT_SIMPLE)
-		simple(pile_a, pile_b, 1);
+		simple(pile_a, pile_b, opts->isshow, opts);
 	else if (opts->strat == STRAT_MEDIUM)
-		medium(pile_a, pile_b, 1);
+		medium(pile_a, pile_b, opts);
 	else if (opts->strat == STRAT_COMPLEX)
-		complex(pile_a, pile_b, 1);
+		complex(pile_a, pile_b, opts);
 	else
-		adaptive(pile_a, pile_b, 1);
+		adaptive(pile_a, pile_b, opts->isshow, opts);
 }

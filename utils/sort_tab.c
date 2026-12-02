@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   sort_tab.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:14:14 by clstorre          #+#    #+#             */
-/*   Updated: 2026/12/02 13:52:36 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:46:53 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
- 
+
 void	ft_sort_tab(int *tab, int size)
 {
 	int	i;
 	int	j;
 	int	key;
- 
+
 	i = 1;
 	while (i < size)
 	{
@@ -32,4 +32,3 @@ void	ft_sort_tab(int *tab, int size)
 		i++;
 	}
 }
- 

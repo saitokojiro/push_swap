@@ -6,7 +6,7 @@
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:57:15 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/24 21:46:06 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/02 20:17:55 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,12 @@ int	ft_getflag(int argc, char **argv, t_opts *opts)
 
 	opts->strat = STRAT_ADAPTIVE;
 	opts->strat_set = 0;
+	ft_bzero(&opts->bench_count, sizeof(t_bench));
+	opts->disorder = 0.0;
+	opts->type_alo = "Adaptive";
 	opts->bench = 0;
+	opts->isshow = 1;
+	opts->count_only = 0;
 	i = 1;
 	while (i < argc && ft_strncmp(argv[i], "--", 2) == 0)
 	{

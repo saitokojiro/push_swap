@@ -1,47 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putnbr_fd.c                                     :+:      :+:    :+:   */
+/*   ft_pputhex_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/31 14:41:06 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/09 15:27:48 by joellin          ###   ########.fr       */
+/*   Created: 2026/12/01 23:09:22 by joellin           #+#    #+#             */
+/*   Updated: 2026/12/01 23:09:22 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	ft_decla(int *count, int *ret, long int *n, int *nb)
+int	ft_pputhex_fd(unsigned long long n, char c, int fd)
 {
-	*count = 0;
-	*ret = 0;
-	*n = *nb;
-}
+	int		count;
+	int		ret;
+	char	*hex;
 
-int	ft_putnbr_fd(int nb, int fd)
-{
-	long int	n;
-	int			count;
-	int			ret;
-
-	ft_decla(&count, &ret, &n, &nb);
-	if (n < 0)
+	count = 0;
+	ret = 0;
+	hex = "0123456789abcdef";
+	if (c == 'X')
+		hex = "0123456789ABCDEF";
+	if (n >= 16)
 	{
-		ret = ft_putchar_fd ('-', fd);
-		n = -n;
+		ret = ft_pputhex_fd(n / 16, c, fd);
 		if (ret == -1)
 			return (-1);
 		count += ret;
 	}
-	if (n > 9)
-	{
-		ret = ft_putnbr_fd(n / 10, fd);
-		if (ret == -1)
-			return (-1);
-		count += ret;
-	}
-	ret = ft_putchar_fd((n % 10) + '0', fd);
+	ret = ft_pputchar_fd(hex[n % 16], fd);
 	if (ret == -1)
 		return (-1);
 	count += ret;
