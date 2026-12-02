@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+         #
+#    By: joellin <joellin@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 10:54:37 by joellin           #+#    #+#              #
-#    Updated: 2026/12/01 18:18:02 by clstorre         ###   ########.fr        #
+#    Updated: 2026/12/02 11:20:19 by joellin          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ PRINTF = src/ft_printf/libftprintf.a
 
 OBJS = $(SRCS:.c=.o)
 
-CC = gcc
+CC = cc
 
 RM = rm -f
 

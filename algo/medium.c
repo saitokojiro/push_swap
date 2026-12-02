@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:10:02 by clstorre          #+#    #+#             */
-/*   Updated: 2026/12/01 18:18:06 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:42:57 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	pos_of(t_list *pile, int value)
 	return (-1);
 }
 
-static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk, int sh,
+static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk,
 	t_opts *opts)
 {
 	int	pushed;
@@ -53,18 +53,17 @@ static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk, int sh,
 		val = *(int *)(*pile_a)->content;
 		if (val <= pushed + chunk)
 		{
-			push_b(pile_a, pile_b, sh, opts);
+			push_b(pile_a, pile_b, opts->isshow, opts);
 			if (val <= pushed)
-				rotate_b(pile_b, sh, opts);
+				rotate_b(pile_b, opts->isshow, opts);
 			pushed++;
 		}
 		else
-			rotate_a(pile_a, sh, opts);
+			rotate_a(pile_a, opts->isshow, opts);
 	}
 }
 
-static void	pull_back(t_list **pile_a, t_list **pile_b, int n, int show,
-	t_opts *opts)
+static void	pull_back(t_list **pile_a, t_list **pile_b, int n, t_opts *opts)
 {
 	int	size;
 	int	pos;
@@ -76,21 +75,21 @@ static void	pull_back(t_list **pile_a, t_list **pile_b, int n, int show,
 		pos = pos_of(*pile_b, n);
 		if (pos <= size / 2)
 			while (pos--)
-				rotate_b(pile_b, show, opts);
+				rotate_b(pile_b, opts->isshow, opts);
 		else
 			while (pos++ < size)
-				reverse_rotate_b(pile_b, show, opts);
-		push_a(pile_a, pile_b, show, opts);
+				reverse_rotate_b(pile_b, opts->isshow, opts);
+		push_a(pile_a, pile_b, opts->isshow, opts);
 	}
 }
 
-void	medium(t_list **pile_a, t_list **pile_b, int isshow, t_opts *opts)
+void	medium(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	int	n;
 
 	n = ft_lstsize(*pile_a);
 	if (!ft_rank_stack(*pile_a))
 		ft_error(pile_a, pile_b);
-	push_chunks(pile_a, pile_b, ft_isqrt(n), isshow, opts);
-	pull_back(pile_a, pile_b, n, isshow, opts);
+	push_chunks(pile_a, pile_b, ft_isqrt(n), opts);
+	pull_back(pile_a, pile_b, n, opts);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:12:37 by clstorre          #+#    #+#             */
-/*   Updated: 2026/12/01 18:18:08 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:32:29 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@ static int	max_bits(int n)
 	return (bits);
 }
 
-static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, int isshow,
-	t_opts *opts)
+static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, t_opts *opts)
 {
 	int	size;
 
@@ -31,15 +30,15 @@ static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, int isshow,
 	while (size--)
 	{
 		if ((*(int *)(*pile_a)->content >> bit) & 1)
-			rotate_a(pile_a, isshow, opts);
+			rotate_a(pile_a, opts->isshow, opts);
 		else
-			push_b(pile_a, pile_b, isshow, opts);
+			push_b(pile_a, pile_b, opts->isshow, opts);
 	}
 	while (*pile_b)
-		push_a(pile_a, pile_b, isshow, opts);
+		push_a(pile_a, pile_b, opts->isshow, opts);
 }
 
-void	complex(t_list **pile_a, t_list **pile_b, int isshow, t_opts *opts)
+void	complex(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	int	bits;
 	int	bit;
@@ -50,7 +49,7 @@ void	complex(t_list **pile_a, t_list **pile_b, int isshow, t_opts *opts)
 	bit = 0;
 	while (bit < bits && !is_sort(*pile_a))
 	{
-		radix_pass(pile_a, pile_b, bit, isshow, opts);
+		radix_pass(pile_a, pile_b, bit, opts);
 		bit++;
 	}
 }

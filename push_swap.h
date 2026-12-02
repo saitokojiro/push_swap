@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
+/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:51:19 by joellin           #+#    #+#             */
-/*   Updated: 2026/12/01 18:14:39 by clstorre         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:36:45 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ typedef struct s_opts
 {
 	t_strat			strat;
 	int				strat_set;
+	int				isshow;
 	char			*type_alo;
 	int				bench;
 	float			disorder;
@@ -66,10 +67,8 @@ void	free_stack(t_list **pil_a, t_list **pil_b);
 
 void	simple(t_list **pile_a, t_list **pile_b, int isshow,
 			t_opts *opts);
-void	medium(t_list **pile_a, t_list **pile_b, int isshow,
-			t_opts *opts);
-void	complex(t_list **pile_a, t_list **pile_b, int isshow,
-			t_opts *opts);
+void	medium(t_list **pile_a, t_list **pile_b, t_opts *opts);
+void	complex(t_list **pile_a, t_list **pile_b, t_opts *opts);
 
 void	sort_algo(t_list **pile_a, t_list **pile_b, t_opts *opts);
 

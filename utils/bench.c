@@ -6,7 +6,7 @@
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:21:26 by joellin           #+#    #+#             */
-/*   Updated: 2026/12/01 23:21:10 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/02 11:24:19 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,15 @@ void	show_bench(t_opts *opts)
 		ft_printf("0");
 	ft_printf("%d%%\n", disorder_value % 100);
 	if (opts->strat == 1)
-		ft_printf("[bench] strategy : %s \n", "Simple");
+		ft_printf(" [bench] strategy : %s\n", "Simple / O(n2)");
 	if (opts->strat == 2)
-		ft_printf("[bench] strategy : %s \n", "Medium");
+		ft_printf("[bench] strategy : %s\n", "Medium / O(n√n)");
 	if (opts->strat == 3)
-		ft_printf("[bench] strategy : %s \n", "Complex");
+		ft_printf("[bench] strategy : %s\n", "Complex / (O(n log n))");
 	if (opts->strat == 0)
-		ft_printf("[bench] strategy : %s \n", opts->type_alo);
-	ft_printf("[bench] total_op : %d \n", total_op(count));
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d \n",
+		ft_printf("[bench] strategy : %s\n", opts->type_alo);
+	ft_printf("[bench] total_ops : %d\n", total_op(count));
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		count.sa, count.sb, count.ss, count.pa, count.pb);
 	ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
 		count.ra, count.rb, count.rr, count.rra, count.rrb, count.rrr);

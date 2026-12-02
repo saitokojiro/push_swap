@@ -6,7 +6,7 @@
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 11:48:17 by joellin           #+#    #+#             */
-/*   Updated: 2026/11/09 14:47:37 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/02 11:05:06 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,12 @@ static int	ft_loop(t_tab *tab, const char *agstr)
 		{
 			tab->i++;
 			if (agstr[tab->i] == '%')
-				ret = ft_pputchar_fd(agstr[tab->i], 1);
+				ret = ft_pputchar_fd(agstr[tab->i], 2);
 			else
-				ret = ft_format(tab, agstr, 1);
+				ret = ft_format(tab, agstr, 2);
 		}
 		else
-			ret = ft_pputchar_fd(agstr[tab->i], 1);
+			ret = ft_pputchar_fd(agstr[tab->i], 2);
 		if (ret == -1)
 			return (-1);
 		count += ret;
