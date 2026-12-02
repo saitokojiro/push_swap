@@ -6,16 +6,16 @@
 /*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:12:37 by clstorre          #+#    #+#             */
-/*   Updated: 2026/12/02 11:32:29 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:47:13 by joellin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+ 
 static int	max_bits(int n)
 {
 	int	bits;
-
+ 
 	bits = 0;
 	while ((n - 1) >> bits)
 		bits++;
@@ -25,7 +25,7 @@ static int	max_bits(int n)
 static void	radix_pass(t_list **pile_a, t_list **pile_b, int bit, t_opts *opts)
 {
 	int	size;
-
+ 
 	size = ft_lstsize(*pile_a);
 	while (size--)
 	{
@@ -42,7 +42,7 @@ void	complex(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	int	bits;
 	int	bit;
-
+ 
 	if (!ft_rank_stack(*pile_a))
 		ft_error(pile_a, pile_b);
 	bits = max_bits(ft_lstsize(*pile_a));
