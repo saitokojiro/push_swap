@@ -153,14 +153,14 @@ Note: a uniformly random permutation has an expected disorder of 0.5, so random 
 
 | Input size | Pass | Good | Excellent | Ours (average) |
 |------------|------|------|-----------|----------------|
-| 100 | < 2000 | < 1500 | < 700 | *to fill* |
-| 500 | < 12000 | < 8000 | < 5500 | *to fill* |
+| 100 | < 2000 | < 1500 | < 700 | ~833 (max 1084) |
+| 500 | < 12000 | < 8000 | < 5500 | ~6011 (max 6784) |
 
 ## Contributions
 
 | Learner | Contributions |
 |---------|---------------|
-| `clstorre` | *medium & complex strategies* |
+| `clstorre` | *medium, complex strategies & string argument* |
 | `joellin` | *parsing & error handling, stack operations, simple strategy, disorder metric, adaptive selector, `--bench` mode, checker* |
 
 Both learners reviewed and understand all the implemented algorithms.
