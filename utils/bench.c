@@ -36,7 +36,7 @@ void	show_bench(t_opts *opts)
 		ft_printf("0");
 	ft_printf("%d%%\n", disorder_value % 100);
 	if (opts->strat == 1)
-		ft_printf(" [bench] strategy : %s\n", "Simple / O(n2)");
+		ft_printf("[bench] strategy : %s\n", "Simple / O(n2)");
 	if (opts->strat == 2)
 		ft_printf("[bench] strategy : %s\n", "Medium / O(n√n)");
 	if (opts->strat == 3)

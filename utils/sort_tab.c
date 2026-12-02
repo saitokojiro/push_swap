@@ -11,13 +11,13 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
- 
+
 void	ft_sort_tab(int *tab, int size)
 {
 	int	i;
 	int	j;
 	int	key;
- 
+
 	i = 1;
 	while (i < size)
 	{

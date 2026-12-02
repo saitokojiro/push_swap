@@ -64,7 +64,6 @@ static void	adaptive(t_list **pil_a, t_list **pil_b, int isshow, t_opts *opts)
 
 void	sort_algo(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
-	opts->isshow = 1;
 	if (opts->strat == STRAT_SIMPLE)
 		simple(pile_a, pile_b, opts->isshow, opts);
 	else if (opts->strat == STRAT_MEDIUM)

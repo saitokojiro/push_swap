@@ -46,6 +46,7 @@ typedef struct s_opts
 	int				isshow;
 	char			*type_alo;
 	int				bench;
+	int				count_only;
 	float			disorder;
 	t_bench			bench_count;
 }	t_opts;
@@ -60,6 +61,7 @@ int		is_sort(t_list *pile);
 
 double	avg_unsort(t_list *pil_a);
 
+int		total_op(t_bench opts);
 void	show_bench(t_opts *opts);
 
 void	ft_error(t_list **pile_a, t_list **pile_b);

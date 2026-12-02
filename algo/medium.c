@@ -21,11 +21,11 @@ static int	ft_isqrt(int n)
 		i++;
 	return (i - 1);
 }
- 
+
 static int	pos_of(t_list *pile, int value)
 {
 	int	i;
- 
+
 	i = 0;
 	while (pile)
 	{
@@ -37,12 +37,12 @@ static int	pos_of(t_list *pile, int value)
 	return (-1);
 }
 
-static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk,
+static void	send_to_b(t_list **pile_a, t_list **pile_b, int chunk,
 	t_opts *opts)
 {
 	int	sent;
 	int	rank;
- 
+
 	sent = 0;
 	while (*pile_a)
 	{
@@ -50,20 +50,20 @@ static void	push_chunks(t_list **pile_a, t_list **pile_b, int chunk,
 		if (rank <= sent + chunk)
 		{
 			push_b(pile_a, pile_b, opts->isshow, opts);
-			if (val <= pushed)
+			if (rank <= sent)
 				rotate_b(pile_b, opts->isshow, opts);
-			pushed++;
+			sent++;
 		}
 		else
 			rotate_a(pile_a, opts->isshow, opts);
 	}
 }
 
-static void	pull_back(t_list **pile_a, t_list **pile_b, int n, t_opts *opts)
+static void	bring_back(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	int	size;
 	int	pos;
- 
+
 	while (*pile_b)
 	{
 		size = ft_lstsize(*pile_b);
@@ -82,6 +82,6 @@ void	medium(t_list **pile_a, t_list **pile_b, t_opts *opts)
 {
 	if (!ft_rank_stack(*pile_a))
 		ft_error(pile_a, pile_b);
-	push_chunks(pile_a, pile_b, ft_isqrt(n), opts);
-	pull_back(pile_a, pile_b, n, opts);
+	send_to_b(pile_a, pile_b, ft_isqrt(ft_lstsize(*pile_a)), opts);
+	bring_back(pile_a, pile_b, opts);
 }
