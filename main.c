@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:57:18 by joellin           #+#    #+#             */
-/*   Updated: 2026/12/02 20:22:29 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:49:40 by clstorre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 		ft_error(&pile_a, &pile_b);
 	if (start == argc)
 		return (0);
-	if (!fill_stack(&pile_a, argc - start, argv + start))
+	if (!fill_args(&pile_a, argc - start, argv + start))
 		ft_error(&pile_a, &pile_b);
 	opts.disorder = avg_unsort(pile_a);
 	if (!is_sort(pile_a))

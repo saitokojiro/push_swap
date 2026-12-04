@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: joellin <joellin@student.42.fr>            +#+  +:+       +#+         #
+#    By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 10:54:37 by joellin           #+#    #+#              #
-#    Updated: 2026/12/02 11:20:19 by joellin          ###   ########.fr        #
+#    Updated: 2026/12/04 13:49:40 by clstorre         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ SRCS = main.c \
 	utils/rank.c \
 	utils/sort_tab.c \
 	utils/bench.c \
+	utils/split_args.c \
 	algo/simple.c \
 	algo/medium.c \
 	algo/complex.c \

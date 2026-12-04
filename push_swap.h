@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joellin <joellin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: clstorre <clstorre@student.42mulhouse.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:51:19 by joellin           #+#    #+#             */
-/*   Updated: 2026/12/02 11:36:45 by joellin          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:49:41 by clstorre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,5 +92,7 @@ void	reverse_rotate_ab(t_list **pile_a, t_list **pile_b, int isshow,
 
 int		ft_rank_stack(t_list *pile);
 void	ft_sort_tab(int *tab, int size);
+
+int	fill_args(t_list **pil_a, int count, char **argv);
 
 #endif
